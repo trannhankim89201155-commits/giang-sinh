@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp Chúc Giáng Sinh</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #1a2a44, #2c3e50);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Vòng nguyệt quế trên cùng */
+  .wreath {
+    font-size: 65px;
+    margin-bottom: -25px;
+    z-index: 2;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+
+  /* Khung lá thư */
+  .card {
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    width: 85%;
+    max-width: 380px;
+    border-radius: 20px;
+    padding: 35px 25px 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    color: #2b1015;
+  }
+
+  .card h2 {
+    margin: 0 0 15px;
+    font-size: 28px;
+    color: #b3002d;
+  }
+
+  .card p {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Trang trí xung quanh thiệp */
+  .santa {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    font-size: 50px;
+  }
+  .snowman {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 40px;
+  }
+  .tree {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 45px;
+  }
+
+  /* Biểu tượng bên dưới */
+  .bottom-emoji {
+    font-size: 55px;
+    margin-top: 15px;
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Hiệu ứng tuyết rơi */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    user-select: none;
+    z-index: 9999;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(105vh); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wreath">🎄✨🎀</div>
+
+  <div class="card">
+    <div class="santa">🎅</div>
+    <!-- Sửa tên người nhận ở dòng dưới -->
+    <h2>Gửi bạn đấy</h2>
+    
+    <!-- Sửa lời chúc của bạn ở đoạn dưới -->
+    <p>
+     "Mùa đông này có thể lạnh, nhưng mong lòng cậu luôn đủ ấm vì có những người thương yêu bên cạnh. Chúc cậu có một Giáng sinh trọn vẹn, sống chậm lại một chút để cảm nhận niềm vui nhỏ bé quanh mình và luôn giữ vững niềm tin cho chặng đường phía trước."<br>
+    </p>
+
+    <div class="snowman">⛄</div>
+    <div class="tree">🎄</div>
+  </div>
+
+  <div class="bottom-emoji">🥰</div>
+
+  <script>
+    function createSnowflake() {
+      const snow = document.createElement('div');
+      snow.classList.add('snowflake');
+      snow.innerText = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      snow.style.opacity = Math.random();
+      snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      document.body.appendChild(snow);
+
+      setTimeout(() => { snow.remove(); }, 5000);
+    }
+    setInterval(createSnowflake, 150);
+  </script>
+
+</body>
+</html>
